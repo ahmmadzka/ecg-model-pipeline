@@ -1,0 +1,34 @@
+{
+  "package_version": 1,
+  "model_id": "d23_phone1124_resnet_s20261211",
+  "architecture": "resnet",
+  "seed": 20261211,
+  "class_labels_ordered": [
+    "Normal",
+    "LBBB",
+    "RBBB"
+  ],
+  "input_shape": [
+    1,
+    1000,
+    1
+  ],
+  "output_shape": [
+    1,
+    3
+  ],
+  "input_dtype": "float32",
+  "quantization": "float32",
+  "quantization_params_if_int8": null,
+  "sha256": "aa97f25fb16440c4df2a299fe41ce9e7de6e7354291fb49953b952c67a93aa3f",
+  "inference_profile": "d23_window1000_mean_softmax_v1",
+  "source_checkpoint_sha256": "8025f3b1930ecac4f411039c289f62e00a5afb79dfe662f12b9d67c686540bbd",
+  "preprocessing_required": {
+    "lead": "I",
+    "sampling_rate_hz": 100,
+    "segment_seconds": 10,
+    "normalization": "source_train_mean_population_sd",
+    "pipeline_sha256": "3c67daa2ce431467d0037c45e4cbfef6d4ade1493eaf699e1ef45602a71fd3bc",
+    "statistics_sha256": "820e1201f50c87991090a0793fb768a3173c7530270fc318c27f80cfbc2a1d42"
+  }
+}

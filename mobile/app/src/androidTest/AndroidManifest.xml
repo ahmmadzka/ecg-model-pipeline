@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application>
+ <provider android:name="id.ac.ecg.mobileedge.test.DummyDocumentsProvider" android:authorities="id.ac.ecg.mobileedge.test.v2210files" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS">
+  <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER"/></intent-filter>
+ </provider>
+ <provider android:name="id.ac.ecg.mobileedge.test.RecordDocumentsProvider" android:authorities="id.ac.ecg.mobileedge.test.record3files" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS">
+  <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER"/></intent-filter>
+ </provider>
+</application></manifest>

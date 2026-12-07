@@ -1,0 +1,50 @@
+{
+  "models": {
+    "mobilenet_width035": {
+      "family": "mobilenet",
+      "alpha": 0.35,
+      "parameters": 398019
+    },
+    "mobilenet_width050": {
+      "family": "mobilenet",
+      "alpha": 0.5,
+      "parameters": 687987
+    },
+    "lstm_2x256": {
+      "family": "lstm",
+      "units": 256,
+      "depth": 2,
+      "parameters": 790275
+    },
+    "lstm_2x560": {
+      "family": "lstm",
+      "units": 560,
+      "depth": 2,
+      "parameters": 3771603
+    },
+    "lstm_3x432": {
+      "family": "lstm",
+      "units": 432,
+      "depth": 3,
+      "parameters": 3740691
+    },
+    "lstm_4x366": {
+      "family": "lstm",
+      "units": 366,
+      "depth": 4,
+      "parameters": 3759189
+    }
+  },
+  "seeds": [
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215
+  ],
+  "coverage": {
+    "ptbxl": 778,
+    "sph": 14575,
+    "cpsc2018": 2808
+  }
+}

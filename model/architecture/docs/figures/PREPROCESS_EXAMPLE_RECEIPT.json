@@ -1,0 +1,24 @@
+{
+  "record_id": "3",
+  "dataset": "ptbxl",
+  "raw_path": "@RAW/ptbxl/records500/00000/00003_hr.dat",
+  "raw_sha256": "60b689479b76af5b84ba2b9ecdc120f51919d7725d27f5f4604ee6413cfb1c31",
+  "native_samples": 5000,
+  "native_fs": 500,
+  "processed_samples": 1000,
+  "processed_fs": 100,
+  "ratio": "1/5",
+  "maxabs_vs_frozen_cache": 0.0,
+  "source_normalization": {
+    "mean_mV": -0.0020394792962952933,
+    "population_std_mV": 0.17551862287584283,
+    "class_weights": [
+      0.425014245014245,
+      5.094945355191257,
+      2.2179601546238477
+    ]
+  },
+  "augmentation_in_illustration": false,
+  "model_training": false,
+  "interpretation": "One source waveform illustration; full rebuild acceptance remains separate"
+}

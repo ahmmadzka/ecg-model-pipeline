@@ -1,0 +1,17 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+  <TextView style="@style/Eyebrow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ECG Mobile Edge" android:layout_marginTop="24dp"/>
+  <TextView style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pilih mode pemrosesan" android:layout_marginTop="12dp"/>
+  <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pilih sumber evaluasi." android:layout_marginTop="12dp"/>
+  <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+   <TextView style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Batch Processing"/>
+   <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Evaluasi rekaman berlabel" android:layout_marginTop="8dp"/>
+   <com.google.android.material.button.MaterialButton app:backgroundTint="@color/batch" android:textColor="@color/bg" android:id="@+id/batchMode" android:layout_width="match_parent" android:layout_height="48dp" android:text="Batch Processing" android:layout_marginTop="16dp"/>
+  </LinearLayout></com.google.android.material.card.MaterialCardView>
+  <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+   <TextView style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Stream Polar H10"/>
+   <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Evaluasi aliran ECG dari Polar H10" android:layout_marginTop="8dp"/>
+   <com.google.android.material.button.MaterialButton app:backgroundTint="@color/stream" android:textColor="@color/bg" android:id="@+id/streamMode" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="Stream Polar H10" android:layout_marginTop="16dp"/>
+  </LinearLayout></com.google.android.material.card.MaterialCardView>
+ </LinearLayout>
+</ScrollView>

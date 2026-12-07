@@ -1,0 +1,11 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_graph" app:startDestination="@id/modeFragment">
+    <fragment android:id="@+id/modeFragment" android:name="id.ac.ecg.mobileedge.ui.ModeFragment" android:label="Mode"/>
+    <fragment android:id="@+id/streamFragment" android:name="id.ac.ecg.mobileedge.ui.StreamFragment" android:label="Stream Processing"/>
+    <fragment android:id="@+id/modelsFragment" android:name="id.ac.ecg.mobileedge.ui.ModelsFragment" android:label="Kelola Model"/>
+    <fragment android:id="@+id/datasetsFragment" android:name="id.ac.ecg.mobileedge.ui.DatasetsFragment" android:label="Kelola Dataset"/>
+    <fragment android:id="@+id/evaluateFragment" android:name="id.ac.ecg.mobileedge.ui.EvaluateFragment" android:label="Jalankan Evaluasi"/>
+    <fragment android:id="@+id/resultsFragment" android:name="id.ac.ecg.mobileedge.ui.ResultsFragment" android:label="Hasil"/>
+    <fragment android:id="@+id/processFragment" android:name="id.ac.ecg.mobileedge.ui.ProcessFragment" android:label="Proses evaluasi"/>
+    <fragment android:id="@+id/historyFragment" android:name="id.ac.ecg.mobileedge.ui.HistoryFragment" android:label="Hasil tersimpan"/>
+    <fragment android:id="@+id/comparisonFragment" android:name="id.ac.ecg.mobileedge.ui.ComparisonFragment" android:label="Perbandingan"/>
+</navigation>

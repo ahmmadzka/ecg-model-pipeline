@@ -1,0 +1,46 @@
+{
+  "models": {
+    "lstm_2x256_gap_no_input_dropout": {
+      "family": "lstm",
+      "units": 256,
+      "depth": 2,
+      "parameters": 790275,
+      "readout": "average",
+      "input_dropout": 0.0
+    },
+    "lstm_2x256_concat_pool": {
+      "family": "lstm",
+      "units": 256,
+      "depth": 2,
+      "parameters": 791043,
+      "readout": "concat",
+      "input_dropout": 0.0
+    }
+  },
+  "seeds": [
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215
+  ],
+  "coverage": {
+    "ptbxl": 778,
+    "sph": 14575,
+    "cpsc2018": 2808
+  },
+  "baseline": "lstm_2x256_gap_no_input_dropout",
+  "candidate": "lstm_2x256_concat_pool",
+  "screening": [
+    20261211,
+    20261212,
+    20261213
+  ],
+  "extra": [
+    20261214,
+    20261215
+  ],
+  "maximum_new_runs": 5,
+  "selection": "macro_f1_fold9_mean_delta_gt_zero_and_positive_at_least_two",
+  "source_manifest_sha256": "2e82cbc8711ceadbffe7dd2cd51cd6b51e1c8737cd8efac57cad57683a7b4f72"
+}

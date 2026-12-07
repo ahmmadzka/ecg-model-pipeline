@@ -1,0 +1,34 @@
+{
+  "package_version": 1,
+  "model_id": "d23_phone1124_lstm_concat_s20261211",
+  "architecture": "lstm_concat",
+  "seed": 20261211,
+  "class_labels_ordered": [
+    "Normal",
+    "LBBB",
+    "RBBB"
+  ],
+  "input_shape": [
+    1,
+    1000,
+    1
+  ],
+  "output_shape": [
+    1,
+    3
+  ],
+  "input_dtype": "float32",
+  "quantization": "float32",
+  "quantization_params_if_int8": null,
+  "sha256": "2b1ce63e90acba64578f0398429eddb7623b6464ec04ff383e00e446fcc6c503",
+  "inference_profile": "d23_window1000_mean_softmax_v1",
+  "source_checkpoint_sha256": "6523c4bc2ff132f9f555a337470556d30a4bf2067f180a5d67c108e79b2bf5f9",
+  "preprocessing_required": {
+    "lead": "I",
+    "sampling_rate_hz": 100,
+    "segment_seconds": 10,
+    "normalization": "source_train_mean_population_sd",
+    "pipeline_sha256": "3c67daa2ce431467d0037c45e4cbfef6d4ade1493eaf699e1ef45602a71fd3bc",
+    "statistics_sha256": "820e1201f50c87991090a0793fb768a3173c7530270fc318c27f80cfbc2a1d42"
+  }
+}

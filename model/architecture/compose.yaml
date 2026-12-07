@@ -1,0 +1,58 @@
+name: ecg-architecture-study
+x-ecg: &ecg
+  image: ${ECG_IMAGE:-ecg-classification:vm-v1}
+  pull_policy: never
+  user: "${ECG_UID:-1000}:${ECG_GID:-1000}"
+  working_dir: /app
+  entrypoint: ["python", "-B", "/app/main.py"]
+  command: ["--help"]
+  cpus: 4.0
+  mem_limit: 8g
+  memswap_limit: 8g
+  pids_limit: 256
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: "no"
+  stop_grace_period: 180s
+  tmpfs:
+    - /tmp:size=512m,mode=1777
+  volumes:
+    - ${ECG_DATA_DIR:?Set ECG_DATA_DIR in .env}/raw:/data/raw:ro
+    - ${ECG_DATA_DIR:?Set ECG_DATA_DIR in .env}/reference:/data/reference:ro
+    - ${ECG_DATA_DIR:?Set ECG_DATA_DIR in .env}/processed:/data/processed:rw
+    - ${ECG_OUTPUT_DIR:?Set ECG_OUTPUT_DIR in .env}:/outputs:rw
+    - ${ECG_EXPORT_DIR:-../exports}:/exports:rw
+  environment: &environment
+    ECG_DATA_ROOT: /data
+    ECG_EXPORT_ROOT: /exports
+    ECG_BASELINE_SESSION: ${ECG_BASELINE_SESSION:-}
+    ECG_OUTPUT_ROOT: /outputs
+    ECG_RESOURCE_PROFILE: /app/configs/resource_profile.json
+    ECG_REQUIRE_CONTAINER_LIMITS: "1"
+    ECG_IMAGE_ID: ${ECG_IMAGE:-ecg-classification:vm-v1}
+    ECG_GPU_DEVICE: ${ECG_GPU_DEVICE:-0}
+    PYTHONDONTWRITEBYTECODE: "1"
+    MPLCONFIGDIR: /outputs/.cache/matplotlib
+    KERAS_HOME: /outputs/.cache/keras
+    XDG_CACHE_HOME: /outputs/.cache
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    TF_NUM_INTRAOP_THREADS: "4"
+    TF_NUM_INTEROP_THREADS: "1"
+    TF_DETERMINISTIC_OPS: "1"
+    CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+services:
+  cpu:
+    <<: *ecg
+    environment:
+      <<: *environment
+      CUDA_VISIBLE_DEVICES: "-1"
+  worker:
+    <<: *ecg
+    environment:
+      <<: *environment
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    devices:
+      - "nvidia.com/gpu=${ECG_GPU_DEVICE:-0}"

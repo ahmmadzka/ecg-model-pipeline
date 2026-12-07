@@ -1,0 +1,28 @@
+{
+  "models": {
+    "gru_2x208_frame8": {
+      "family": "gru",
+      "units": 208,
+      "depth": 2,
+      "frame": 8,
+      "parameters": 398115,
+      "readout": "concat",
+      "input_dropout": 0.0
+    }
+  },
+  "seeds": [
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215
+  ],
+  "coverage": {
+    "ptbxl": 778,
+    "sph": 14575,
+    "cpsc2018": 2808
+  },
+  "maximum_new_runs": 5,
+  "source_manifest_sha256": "9d1bd5ef5006b859b1f1f1604aa44d698df1ebd71599928e41122eeab7c67126",
+  "phone_seed": 20261211
+}

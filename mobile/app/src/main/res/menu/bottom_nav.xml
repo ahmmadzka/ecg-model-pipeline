@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+ <item android:id="@id/modelsFragment" android:title="Model" android:icon="@drawable/ic_models"/>
+ <item android:id="@id/datasetsFragment" android:title="Dataset" android:icon="@drawable/ic_dataset"/>
+ <item android:id="@id/modeFragment" android:title="Evaluasi" android:icon="@drawable/ic_run"/>
+ <item android:id="@id/historyFragment" android:title="Hasil" android:icon="@drawable/ic_dataset"/>
+</menu>

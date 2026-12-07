@@ -1,0 +1,3 @@
+# GRU dua lapis untuk inferensi ECG di HP
+
+Lima seed 20261211–20261215 dari inisialisasi acak. Input 1.000 sampel Lead I pada 100 Hz. Bentuk 125 vektor berisi 8 sampel di dalam model. Gunakan dua GRU searah × 208 unit, reset_after, dropout masukan pertama 0 dan dropout kedua serta sebelum Dense 0,2. Gabungkan average dan max pooling. Bekukan 398.115 parameter, cohort, cache terverifikasi, augmentasi, sampling, optimizer, dan checkpoint macro-F1 validasi PTB-XL fold 9. Evaluasi Keras FP32 pada semua evaluator utama dan semua seed. Uji TFLite pada seed 20261211 di Galaxy A24 CPU empat thread dengan 50 warmup serta paket profil perangkat yang sama dengan pembanding. SPH dan CPSC2018 memiliki riwayat penggunaan adaptif.

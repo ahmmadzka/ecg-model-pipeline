@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/pageTitle" android:text="Batch Processing" android:layout_marginTop="8dp" />
+    <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/pageSubtitle" android:text="Evaluasi dataset berlabel." android:layout_marginTop="8dp" />
+    <TextView android:visibility="gone" android:id="@+id/preparationStep" style="@style/Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="1 · Pilih dataset" />
+    <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/CardHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Perangkat" />
+        <TextView android:id="@+id/deviceTitle" style="@style/Subheading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mendeteksi perangkat…" android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/deviceSummary" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Data perangkat dibaca sebelum evaluasi." />
+        <com.google.android.material.button.MaterialButton android:id="@+id/hardwareDetails" style="@style/DeviceDetailsButton" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:text="Spesifikasi perangkat" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/CardHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Model dan sumber" />
+        <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Model TFLite" android:layout_marginTop="12dp" />
+        <id.ac.ecg.mobileedge.ui.BlurSpinner android:id="@+id/modelSelect" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:background="@drawable/selection_background" android:spinnerMode="dialog" android:prompt="@string/model_prompt" />
+        <TextView android:id="@+id/modelDetails" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+        <LinearLayout android:id="@+id/datasetBlock" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dataset" android:layout_marginTop="14dp" />
+        <id.ac.ecg.mobileedge.ui.BlurSpinner android:id="@+id/datasetSelect" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:background="@drawable/selection_background" android:spinnerMode="dialog" android:prompt="@string/dataset_prompt" />
+        <TextView android:id="@+id/datasetDetails" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/streamBlock" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="14dp">
+          <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sumber ECG" />
+          <com.google.android.material.button.MaterialButton android:id="@+id/pairPolar" style="@style/SecondaryButton" app:backgroundTint="@color/stream" android:textColor="@color/bg" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp" android:text="Pairing Polar H10" />
+          <TextView android:id="@+id/sensorState" style="@style/Body" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+          <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:boxCornerRadiusTopStart="16dp" app:boxCornerRadiusTopEnd="16dp" app:boxCornerRadiusBottomStart="16dp" app:boxCornerRadiusBottomEnd="16dp" android:hint="Kondisi sesi" android:layout_marginTop="12dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/streamCondition" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:singleLine="true" android:maxLength="100" />
+          </com.google.android.material.textfield.TextInputLayout>
+          <com.google.android.material.button.MaterialButton android:id="@+id/streamProtocol" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="Detail protokol" />
+        </LinearLayout>
+        <TextView android:id="@+id/compatibility" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="14dp" android:textSize="14sp" android:textStyle="bold" android:accessibilityLiveRegion="polite" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/configurationCard" style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/CardHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Konfigurasi" />
+        <TextView style="@style/Subheading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Backend inferensi" android:layout_marginTop="12dp" />
+        <com.google.android.material.chip.ChipGroup android:id="@+id/delegateGroup" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:chipSpacingHorizontal="8dp" app:chipSpacingVertical="8dp" app:singleSelection="true" app:selectionRequired="true">
+          <com.google.android.material.chip.Chip android:id="@+id/cpu" style="@style/ChoiceChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CPU" android:checked="true" />
+          <com.google.android.material.chip.Chip android:id="@+id/nnapi" style="@style/ChoiceChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NNAPI" />
+        </com.google.android.material.chip.ChipGroup>
+        <LinearLayout android:id="@+id/cpuThreadSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp">
+          <TextView android:id="@+id/threadLabel" style="@style/Subheading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Jumlah thread CPU" />
+          <com.google.android.material.chip.ChipGroup android:id="@+id/threadGroup" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" app:chipSpacingHorizontal="8dp" app:chipSpacingVertical="8dp" app:singleSelection="true" app:selectionRequired="true" />
+        </LinearLayout>
+        <TextView android:id="@+id/backendNote" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.button.MaterialButton android:id="@+id/start" android:layout_width="match_parent" android:layout_height="48dp" android:text="Mulai Evaluasi" android:layout_marginTop="20dp" />
+  </LinearLayout>
+</androidx.core.widget.NestedScrollView>

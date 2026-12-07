@@ -1,0 +1,2 @@
+# One authoritative fully pinned runtime; do not install a separate loose set.
+-r requirements-lock.txt

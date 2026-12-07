@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETE_VERIFIED",
+  "sessions": 16,
+  "scheduled_slots": 2400,
+  "completed_slots": 2096,
+  "skipped_slots": 304,
+  "finished_attempts_with_results": 23,
+  "technical_recoveries": 1,
+  "screenshots_verified": 18,
+  "catalogue": {
+    "models": {
+      "verified_old": 59,
+      "current": 59,
+      "unchanged": true
+    },
+    "datasets": {
+      "verified_old": 15,
+      "current": 15,
+      "unchanged": true
+    },
+    "runs": {
+      "verified_old": 40,
+      "current": 63,
+      "unchanged": true
+    }
+  },
+  "phone_instrumentation_active": false
+}

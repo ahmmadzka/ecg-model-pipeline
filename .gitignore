@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+local.properties
+mobile/app/build/
+mobile/.gradle/
+*.keras
+*.h5
+/data/
+/datasets/

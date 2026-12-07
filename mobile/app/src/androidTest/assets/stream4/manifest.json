@@ -1,0 +1,15 @@
+{
+  "scipy": "1.15.3",
+  "fixtures": 20,
+  "input": [
+    20,
+    1300
+  ],
+  "output": [
+    20,
+    1000
+  ],
+  "synthetic": true,
+  "max_abs_gate": 1e-05,
+  "fir_sha256": "fab09f0b350a4dedde45657399cafae1eb674d95ab03a1ef61d4ef07af85eb7b"
+}
