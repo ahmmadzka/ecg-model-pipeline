@@ -1,0 +1,17 @@
+# Materi pribadi
+notebook_belajar/
+
+# Konfigurasi lokal, data, model, dan output
+config.json
+outputs/
+*.keras
+*.tflite
+*.h5
+*.npy
+*.npz
+
+# Python dan editor
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.vscode/

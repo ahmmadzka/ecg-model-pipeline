@@ -1,0 +1,14 @@
+{
+  "output_dir": "outputs",
+  "ptbxl": "PATH/TO/ptbxl",
+  "sph_records": "PATH/TO/sph/records.tar.gz",
+  "sph_metadata": "PATH/TO/sph/metadata.csv",
+  "sph_codes": "PATH/TO/sph/code.csv",
+  "research_runs": "PATH/TO/research_runs",
+  "research_run_folders": {
+    "resnet": "resnet_s{}",
+    "mobilenet": "mobilenet_s{}",
+    "lstm": "lstm_s{}",
+    "gru": "gru_s{}"
+  }
+}
