@@ -15,7 +15,7 @@ Model dan source code ini ditujukan untuk penelitian, bukan untuk diagnosis klin
 │   ├── ecg_models.py        arsitektur ResNet18-1D, MobileNetV2-1D, LSTM, GRU
 │   ├── ecg_training.py      sampling, pemilihan checkpoint, training loop
 │   └── ecg_evaluation.py    metrik dan inference pada tingkat rekaman
-├── reference/               statistik acuan, serta sampling recipe model penelitian (7.459)
+├── reference/               statistik acuan data latih
 ├── config.example.json      template konfigurasi path
 └── requirements.txt
 ```
