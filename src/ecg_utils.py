@@ -13,7 +13,7 @@ CLASSES = ["Normal", "LBBB", "RBBB"]
 ARCHITECTURES = ["resnet", "mobilenet", "lstm", "gru"]
 SEEDS = [20261211, 20261212, 20261213, 20261214, 20261215]
 COHORTS = ("6560", "7459")
-FINAL_COHORT = "7459"  # kohort latih yang digunakan seluruh notebook utama
+FINAL_COHORT = "6560"  # kohort latih pada notebook 01, 03, dan 05
 
 _config_file = Path(os.environ.get("ECG_CONFIG", ROOT / "config.json"))
 if not _config_file.exists():
@@ -27,7 +27,8 @@ def config_path(name):
     return path if path.is_absolute() else (ROOT / path).resolve()
 
 
-OUTPUT_DIR = config_path("output_dir")
+OUTPUT_DIR = Path(os.environ.get("ECG_OUTPUT_DIR", config_path("output_dir")))
+RUNS_DIR = config_path("output_dir") / "runs"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -73,7 +74,7 @@ def load_ptbxl():
     """Kohort PTB-XL dan sinyal 100 Hz dengan urutan baris yang sama."""
     rows = read_csv(OUTPUT_DIR / "ptbxl_cohort.csv")
     for r in rows:
-        r["fold"], r["label_index"], r["is_base"] = int(r["fold"]), int(r["label_index"]), r["is_base"] == "True"
+        r["fold"], r["label_index"], r["is_base"] = int(r["fold"]), int(r["label_index"]), r.get("is_base", "True") == "True"
     return rows, np.load(OUTPUT_DIR / "ptbxl_signals_100hz.npy", mmap_mode="r")
 
 
@@ -114,7 +115,7 @@ def research_run_dir(architecture, seed):
 
 def run_dir(cohort, architecture, seed):
     """Folder output training dari repository ini."""
-    return OUTPUT_DIR / "runs" / f"{cohort}_{architecture}_s{seed}"
+    return RUNS_DIR / f"{cohort}_{architecture}_s{seed}"
 
 
 def load_run(source, cohort, architecture, seed):
@@ -134,8 +135,8 @@ def load_run(source, cohort, architecture, seed):
         raise ValueError("Model penelitian hanya tersedia untuk kohort 7459.")
     origin = research_run_dir(architecture, seed)
     selected = read_json(origin / "RESULT.json")["checkpoints"]["macro_f1"]
-    statistics = load_statistics("7459")
-    folder = OUTPUT_DIR / "runs" / f"7459_{architecture}_s{seed}_research"
+    statistics = read_json(ROOT / "reference/training_statistics.json")["7459"]
+    folder = RUNS_DIR / f"7459_{architecture}_s{seed}_research"
     folder.mkdir(parents=True, exist_ok=True)
     info = dict(cohort="7459", training_records=7459, architecture=architecture, seed=seed,
                 selected_epoch=selected["epoch"], validation_macro_f1=selected["validation"]["macro_f1"],
