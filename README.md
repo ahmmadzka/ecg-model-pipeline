@@ -52,8 +52,6 @@ Setiap epoch menggunakan seluruh 6.560 rekaman training tepat satu kali (205 bat
 
 ### Kohort model penelitian
 
-Notebook 01, 03, dan 05 menggunakan kohort 6.560 rekaman. Dua puluh model penelitian yang dievaluasi pada notebook 06–08 dilatih dengan kohort 7.459 rekaman, yaitu 6.560 rekaman tersebut ditambah 899 rekaman perluasan (149 `NORM` tanpa `SR`, 60 `ILBBB`, dan 690 `IRBBB`). Hasil pada notebook 06–08 tidak mewakili model yang dilatih hanya dengan 6.560 rekaman.
-
 Metadata dataset disertakan pada folder `dataset/`. File sinyal mentah diunduh dari sumber resmi mengikuti petunjuk pada [dataset/README.md](dataset/README.md).
 
 ## Instalasi
