@@ -52,6 +52,8 @@ Setiap epoch menggunakan seluruh 6.560 rekaman training tepat satu kali (205 bat
 
 ### Kohort model penelitian
 
+Model penelitian pada notebook 06–08 dilatih menggunakan data latih yang diperluas dari kohort pada notebook 01. Keterangannya terdapat pada notebook 08.
+
 Metadata dataset disertakan pada folder `dataset/`. File sinyal mentah diunduh dari sumber resmi mengikuti petunjuk pada [dataset/README.md](dataset/README.md).
 
 ## Instalasi
@@ -73,7 +75,7 @@ Path dataset pada `config.json` mengarah ke folder `dataset/` dan dapat disesuai
 .venv\Scripts\python.exe -m jupyterlab
 ```
 
-Notebook dijalankan berurutan dari 01. Training pada notebook 05 hanya dijalankan apabila `RUN_TRAINING = True`. Model yang dihasilkan dapat dievaluasi dan dikonversi melalui notebook 06 dan 07 dengan `SOURCE = "notebook"` dan `COHORT = "6560"`.
+Notebook dijalankan berurutan dari 01. Training pada notebook 05 hanya dijalankan apabila `RUN_TRAINING = True`. Model yang dihasilkan dapat dievaluasi dan dikonversi melalui notebook 06 dan 07 dengan `SOURCE = "notebook"`.
 
 TensorFlow pada Windows berjalan menggunakan CPU. Penggunaan GPU NVIDIA memerlukan WSL2 atau Linux dengan `tensorflow[and-cuda]==2.20.0`.
 

@@ -131,7 +131,7 @@ def load_run(source, cohort, architecture, seed):
         return folder / "model.keras", read_json(folder / "result.json"), folder
     if source != "research":
         raise ValueError("source harus 'research' atau 'notebook'")
-    if cohort != "7459":
+    if cohort not in (None, "7459"):
         raise ValueError("Model penelitian hanya tersedia untuk kohort 7459.")
     origin = research_run_dir(architecture, seed)
     selected = read_json(origin / "RESULT.json")["checkpoints"]["macro_f1"]
