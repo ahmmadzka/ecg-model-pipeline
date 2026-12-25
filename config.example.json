@@ -1,9 +1,9 @@
 {
   "output_dir": "outputs",
-  "ptbxl": "PATH/TO/ptbxl",
-  "sph_records": "PATH/TO/sph/records.tar.gz",
-  "sph_metadata": "PATH/TO/sph/metadata.csv",
-  "sph_codes": "PATH/TO/sph/code.csv",
+  "ptbxl": "dataset/ptbxl",
+  "sph_records": "dataset/sph/records.tar.gz",
+  "sph_metadata": "dataset/sph/metadata.csv",
+  "sph_codes": "dataset/sph/code.csv",
   "research_runs": "PATH/TO/research_runs",
   "research_run_folders": {
     "resnet": "resnet_s{}",

@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.ipynb text eol=lf
+dataset/**/*.csv -text
+dataset/**/*.txt -text

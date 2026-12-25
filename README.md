@@ -7,6 +7,7 @@ Model dan source code ini ditujukan untuk penelitian, bukan untuk diagnosis klin
 ## Struktur repository
 
 ```
+├── dataset/                metadata PTB-XL dan SPH, serta petunjuk pengunduhan sinyal
 ├── notebook_utama/          notebook penelitian (01–08)
 ├── src/
 │   ├── ecg_utils.py         konfigurasi, input/output file, akses data dan model
@@ -45,10 +46,7 @@ Seluruh output disimpan pada folder `outputs/` dan tidak disertakan dalam reposi
 
 Data training terdiri atas 6.560 rekaman kohort dasar dan 899 rekaman perluasan (149 `NORM` tanpa `SR`, 60 `ILBBB`, dan 690 `IRBBB`). Setiap epoch menggunakan 6.560 sampel.
 
-Dataset tidak disertakan dan dapat diunduh dari sumber berikut:
-
-- PTB-XL 1.0.3: <https://physionet.org/content/ptb-xl/1.0.3/>
-- SPH: <https://doi.org/10.6084/m9.figshare.17912444.v1> (`records.tar.gz`, `metadata.csv`, dan `code.csv`)
+Metadata dataset disertakan pada folder `dataset/`. File sinyal mentah diunduh dari sumber resmi mengikuti petunjuk pada [dataset/README.md](dataset/README.md).
 
 ## Instalasi
 
@@ -61,7 +59,7 @@ py -3.11 -m venv .venv
 Copy-Item config.example.json config.json
 ```
 
-Path dataset diisikan pada `config.json`. Entri `research_runs` dan `research_run_folders` menunjuk ke artefak training 20 model penelitian. Artefak tersebut tidak disertakan dalam repository dan diperlukan oleh notebook 08 serta notebook 06 dan 07 dengan `SOURCE = "research"`.
+Path dataset pada `config.json` mengarah ke folder `dataset/` dan dapat disesuaikan. Entri `research_runs` dan `research_run_folders` menunjuk ke artefak training 20 model penelitian. Artefak tersebut tidak disertakan dalam repository dan diperlukan oleh notebook 08 serta notebook 06 dan 07 dengan `SOURCE = "research"`.
 
 ## Penggunaan
 

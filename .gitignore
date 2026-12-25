@@ -15,3 +15,9 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .vscode/
+
+# Sinyal mentah dan checksum (diunduh dari sumber resmi, lihat dataset/README.md)
+dataset/ptbxl/records500/
+dataset/ptbxl/RECORDS
+dataset/ptbxl/SHA256SUMS.txt
+dataset/sph/records.tar.gz
